@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Меню бота</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      background: #111;
+      color: #ffcc00;
+      margin: 0;
+      padding: 40px;
+    }
+    button {
+      background: #ffcc00;
+      border: none;
+      color: #111;
+      padding: 15px 25px;
+      margin: 10px;
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Добро пожаловать!</h1>
+  <p>Это мини-приложение твоего Telegram-бота 😎</p>
+
+  <button onclick="sendData('menu')">📋 Меню</button>
+  <button onclick="sendData('help')">ℹ️ Помощь</button>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    function sendData(action) {
+      tg.sendData(JSON.stringify({action: action}));
+      tg.close();
+    }
+  </script>
+</body>
+</html>
